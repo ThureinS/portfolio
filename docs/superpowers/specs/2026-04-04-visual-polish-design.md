@@ -154,6 +154,7 @@ The portfolio for Thurein Soe (frontend developer, Yangon, Myanmar) is functiona
 - Instead of appearing/disappearing, the bar translates to the active link
 
 ### Scroll Progress Bar
+- Same bar described in Section 2 — implemented inside Navbar component
 - Positioned at the very top of the viewport, above the sticky header
 - 2px height, accent color, left-to-right fill
 
