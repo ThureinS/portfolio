@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 const containerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.12 },
   },
 };
 
@@ -21,7 +21,6 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading title="Projects" />
 
-        {/* Professional Work */}
         <div className="mb-16">
           <h3 className="mb-8 font-body text-xs font-medium uppercase tracking-widest text-text-muted">
             Professional Work
@@ -39,7 +38,6 @@ export default function Projects() {
           </motion.div>
         </div>
 
-        {/* Personal Projects */}
         <div>
           <h3 className="mb-8 font-body text-xs font-medium uppercase tracking-widest text-text-muted">
             Personal Projects

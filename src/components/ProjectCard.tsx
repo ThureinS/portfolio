@@ -8,8 +8,12 @@ import type { Project } from "@/data/projects";
 import { useState } from "react";
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.5, ease: "easeOut" as const },
+  },
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -19,11 +23,11 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.div
       variants={cardVariants}
-      whileHover={{ y: -4 }}
+      whileHover={{ y: -6 }}
       transition={{ duration: 0.2 }}
-      className="group overflow-hidden rounded-xl border border-border bg-card-bg"
+      className="group overflow-hidden rounded-xl border border-border bg-card-bg transition-all duration-300 hover:border-accent/30 hover:shadow-[var(--shadow-card-hover)]"
+      style={{ boxShadow: "var(--shadow-card)" }}
     >
-      {/* Image area for professional projects */}
       {isProfessional && (
         <div className="relative aspect-video w-full overflow-hidden bg-bg-secondary">
           {project.image && !imgError ? (
@@ -31,7 +35,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               src={project.image}
               alt={project.title}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               onError={() => setImgError(true)}
             />
           ) : (
@@ -58,21 +62,20 @@ export default function ProjectCard({ project }: { project: Project }) {
           </p>
         )}
 
-        {/* Tech tags */}
         <div className="mt-4 flex flex-wrap gap-2">
-          {project.techTags.map((tag) => (
+          {project.techTags.map((tag, i) => (
             <span
               key={tag}
-              className="rounded-md border border-accent/30 px-2.5 py-0.5 font-mono text-xs text-text-muted"
+              className="rounded-md border border-accent/30 px-2.5 py-0.5 font-mono text-xs text-text-muted transition-all duration-300 group-hover:border-accent group-hover:text-accent"
+              style={{ transitionDelay: `${i * 50}ms` }}
             >
               {tag}
             </span>
           ))}
         </div>
 
-        {/* Links for personal projects */}
         {!isProfessional && (project.liveUrl || project.repoUrl) && (
-          <div className="mt-5 flex items-center gap-3">
+          <div className="mt-5 flex items-center gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

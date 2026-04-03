@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import MobileMenu from "./MobileMenu";
@@ -16,7 +17,16 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 50,
+    skipInitialAnimation: true,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -29,7 +39,10 @@ export default function Navbar() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
+            const idx = navLinks.findIndex(
+              (l) => l.href === `#${entry.target.id}`
+            );
+            if (idx !== -1) setActiveIndex(idx);
           }
         }
       },
@@ -41,10 +54,34 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const el = linkRefs.current[activeIndex];
+    if (el) {
+      const parent = el.parentElement;
+      if (parent) {
+        const parentRect = parent.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        setIndicatorStyle({
+          left: elRect.left - parentRect.left + 12,
+          width: elRect.width - 24,
+        });
+      }
+    }
+  }, [activeIndex]);
+
+  const blurClass = scrolled
+    ? "backdrop-blur-lg bg-bg/85"
+    : "backdrop-blur-md bg-bg/80";
+
   return (
     <>
+      <motion.div
+        style={{ scaleX, transformOrigin: "left" }}
+        className="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-accent"
+      />
+
       <header
-        className={`sticky top-0 z-50 bg-bg/80 backdrop-blur-md transition-[border-color] duration-300 ${
+        className={`sticky top-0 z-50 transition-all duration-300 ${blurClass} ${
           scrolled ? "border-b border-border" : "border-b border-transparent"
         }`}
       >
@@ -56,21 +93,27 @@ export default function Navbar() {
             thurein.
           </a>
 
-          <div className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => (
+          <div className="relative hidden items-center gap-1 md:flex">
+            <motion.span
+              className="absolute bottom-0 h-0.5 rounded-full bg-accent"
+              animate={{
+                left: indicatorStyle.left,
+                width: indicatorStyle.width,
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            />
+            {navLinks.map((link, i) => (
               <a
                 key={link.href}
                 href={link.href}
+                ref={(el) => {
+                  linkRefs.current[i] = el;
+                }}
                 className={`relative rounded-lg px-3 py-2 text-sm transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  activeSection === link.href
-                    ? "text-accent"
-                    : "text-text-muted"
+                  activeIndex === i ? "text-accent" : "text-text-muted"
                 }`}
               >
                 {link.label}
-                {activeSection === link.href && (
-                  <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-accent" />
-                )}
               </a>
             ))}
           </div>
