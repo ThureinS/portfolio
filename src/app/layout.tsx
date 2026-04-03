@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
+import LenisProvider from "@/components/LenisProvider";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -56,13 +57,15 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-bg font-body text-text antialiased">
         <ThemeProvider>
-          <a
-            href="#main"
-            className="skip-to-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Skip to content
-          </a>
-          {children}
+          <LenisProvider>
+            <a
+              href="#main"
+              className="skip-to-content focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Skip to content
+            </a>
+            {children}
+          </LenisProvider>
         </ThemeProvider>
       </body>
     </html>
