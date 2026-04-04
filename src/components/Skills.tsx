@@ -56,9 +56,6 @@ export default function Skills() {
               </h3>
               <motion.div
                 variants={tagContainerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
                 className="flex flex-wrap gap-2"
               >
                 {group.skills.map((skill) => (

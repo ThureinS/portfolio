@@ -1,18 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import MobileMenu from "./MobileMenu";
-
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
+import { cn } from "@/lib/utils";
+import { navLinks } from "@/data/siteConfig";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +48,7 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = linkRefs.current[activeIndex];
     if (el) {
       const parent = el.parentElement;
@@ -69,10 +63,6 @@ export default function Navbar() {
     }
   }, [activeIndex]);
 
-  const blurClass = scrolled
-    ? "backdrop-blur-lg bg-bg/85"
-    : "backdrop-blur-md bg-bg/80";
-
   return (
     <>
       <motion.div
@@ -81,9 +71,12 @@ export default function Navbar() {
       />
 
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${blurClass} ${
-          scrolled ? "border-b border-border" : "border-b border-transparent"
-        }`}
+        className={cn(
+          "sticky top-0 z-50 border-b transition-all duration-300",
+          scrolled
+            ? "border-border backdrop-blur-lg bg-bg/85"
+            : "border-transparent backdrop-blur-md bg-bg/80"
+        )}
       >
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a

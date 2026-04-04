@@ -5,14 +5,19 @@ import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { useTheme } from "next-themes";
 
+let enginePromise: Promise<void> | null = null;
+
 export default function ParticleBackground() {
   const { resolvedTheme } = useTheme();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => setReady(true));
+    if (!enginePromise) {
+      enginePromise = initParticlesEngine(async (engine) => {
+        await loadSlim(engine);
+      });
+    }
+    enginePromise.then(() => setReady(true));
   }, []);
 
   const options = useMemo(

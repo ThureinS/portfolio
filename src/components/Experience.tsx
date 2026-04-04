@@ -45,8 +45,8 @@ export default function Experience() {
             variants={containerVariants}
             className="space-y-8"
           >
-            {experiences.map((item, index) => (
-              <ExperienceCard key={item.company} item={item} index={index} />
+            {experiences.map((item) => (
+              <ExperienceCard key={item.company} item={item} />
             ))}
           </motion.div>
         </div>

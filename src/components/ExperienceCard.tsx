@@ -13,12 +13,7 @@ const cardVariants = {
   },
 };
 
-interface ExperienceCardProps {
-  item: ExperienceItem;
-  index: number;
-}
-
-export default function ExperienceCard({ item }: ExperienceCardProps) {
+export default function ExperienceCard({ item }: { item: ExperienceItem }) {
   return (
     <motion.div variants={cardVariants} className="relative pl-10">
       <div className="absolute left-[-8px] top-6 h-5 w-5 rounded-full border-2 border-accent bg-bg ring-4 ring-bg transition-colors" />

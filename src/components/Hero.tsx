@@ -8,6 +8,8 @@ import ParticleBackground from "./ParticleBackground";
 import { siteConfig } from "@/data/siteConfig";
 import { useState, useRef, type MouseEvent } from "react";
 
+const NAME_DELAY = siteConfig.name.split(" ").length * 0.15;
+
 function WordReveal({ text, className }: { text: string; className?: string }) {
   const words = text.split(" ");
   return (
@@ -68,7 +70,6 @@ function TiltCard({ children }: { children: React.ReactNode }) {
 
 export default function Hero() {
   const [imgError, setImgError] = useState(false);
-  const nameDelay = siteConfig.name.split(" ").length * 0.15;
 
   return (
     <section id="about" className="relative overflow-hidden py-24 md:py-32">
@@ -89,7 +90,7 @@ export default function Hero() {
             transition={{
               duration: 0.5,
               ease: "easeOut",
-              delay: nameDelay + 0.1,
+              delay: NAME_DELAY + 0.1,
             }}
             className="mt-4 font-body text-xl text-text-muted"
           >
@@ -102,7 +103,7 @@ export default function Hero() {
             transition={{
               duration: 0.5,
               ease: "easeOut",
-              delay: nameDelay + 0.3,
+              delay: NAME_DELAY + 0.3,
             }}
             className="mt-8 max-w-xl space-y-4 font-body text-base leading-relaxed text-text"
           >
@@ -129,7 +130,7 @@ export default function Hero() {
             transition={{
               duration: 0.5,
               ease: "easeOut",
-              delay: nameDelay + 0.5,
+              delay: NAME_DELAY + 0.5,
             }}
             className="mt-8 flex flex-wrap items-center gap-4"
           >

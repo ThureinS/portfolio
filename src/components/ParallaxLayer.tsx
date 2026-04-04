@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface ParallaxLayerProps {
   speed?: number;
@@ -24,7 +25,7 @@ export default function ParallaxLayer({
     <motion.div
       ref={ref}
       style={{ y }}
-      className={`pointer-events-none absolute ${className ?? ""}`}
+      className={cn("pointer-events-none absolute", className)}
       aria-hidden="true"
     />
   );
