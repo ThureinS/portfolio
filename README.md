@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thurein Soe — Developer Portfolio
+
+A single-page developer portfolio built with Next.js 16, Tailwind CSS v4, and Motion for React. Features interactive particle backgrounds, smooth scroll, parallax effects, and expressive section animations.
+
+**Live:** _Coming soon (Vercel)_
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router) |
+| Styling | Tailwind CSS v4 (CSS-native config) |
+| Animation | Motion for React v12 |
+| Particles | @tsparticles/react + @tsparticles/slim |
+| Smooth Scroll | Lenis |
+| Dark Mode | next-themes |
+| Icons | lucide-react + inline SVG |
+| Language | TypeScript (strict) |
+| Fonts | Outfit, IBM Plex Sans, JetBrains Mono (self-hosted via next/font) |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/           # Next.js App Router (layout, page, global CSS)
+├── components/    # All React components (22 files)
+├── data/          # Static content (site config, skills, experience, projects)
+└── lib/           # Shared utilities (cn, safeHref)
+```
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- Interactive tsparticles hero background with mouse repulse
+- Word-by-word text reveal animation
+- Mouse-tracking photo tilt effect (CSS transforms + spring physics)
+- Smooth scroll via Lenis with anchor link support
+- Scroll progress bar in navbar
+- Sliding active section indicator
+- Scroll-driven timeline fill animation
+- Per-section entry animations (slide, scale, rotate variations)
+- Dynamic card shadows with hover glow
+- Tech tag ripple effect on card hover
+- Parallax decorative layers between sections
+- Dark/light mode with CSS custom property theming
+- CTA pulse border animation
+- Fully responsive (mobile-first)
+- Accessible (semantic HTML, skip-to-content, aria-labels, focus-visible)
+- Security hardened (CSP, X-Frame-Options, URL sanitization, pinned deps)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+## Documentation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| File | Contents |
+|------|----------|
+| `docs/DEVELOPMENT.md` | Decision journal — why every technical choice was made |
+| `docs/superpowers/specs/` | Design spec from brainstorming session |
+| `docs/superpowers/plans/` | Implementation plan (13 tasks) |
+| `security-audit-report.md` | Full OWASP/NIST security audit results |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Placeholder Files
+
+Replace these before deploying:
+
+| File | Status |
+|------|--------|
+| `public/images/profile.jpg` | Add your photo |
+| `public/images/projects/*.png` | Add project screenshots |
+
+## License
+
+Private.
