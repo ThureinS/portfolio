@@ -7,13 +7,7 @@ export const siteConfig = {
     github: "https://github.com/ThureinS",
     linkedin: "https://www.linkedin.com/in/thurein-soe-16b36224a/",
   },
-  resumeFileName: "Thurein_Soe_CV.pdf",
-  meta: {
-    title: "Thurein Soe — Frontend & Full-Stack Developer",
-    description:
-      "Thurein Soe is a frontend and full-stack developer based in Yangon, Myanmar. Building with React, Next.js, Vue.js, TypeScript, and Laravel. Explore projects, experience, and skills.",
-    ogImage: "/og-image.png",
-  },
+  resumeFileName: "Thurein Soe — CV.pdf",
 } as const;
 
 export const navLinks = [
