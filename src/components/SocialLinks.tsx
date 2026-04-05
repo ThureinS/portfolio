@@ -43,11 +43,14 @@ function LinkedInIcon({ className }: { className?: string }) {
 export { GitHubIcon, LinkedInIcon };
 
 export default function SocialLinks() {
+  const safeGithub = safeHref(siteConfig.socials.github);
+  const safeLinkedin = safeHref(siteConfig.socials.linkedin);
+
   return (
     <div className="flex items-center gap-3">
-      {safeHref(siteConfig.socials.github) && (
+      {safeGithub && (
         <a
-          href={safeHref(siteConfig.socials.github)!}
+          href={safeGithub}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub profile"
@@ -56,9 +59,9 @@ export default function SocialLinks() {
           <GitHubIcon className="h-5 w-5" />
         </a>
       )}
-      {safeHref(siteConfig.socials.linkedin) && (
+      {safeLinkedin && (
         <a
-          href={safeHref(siteConfig.socials.linkedin)!}
+          href={safeLinkedin}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn profile"

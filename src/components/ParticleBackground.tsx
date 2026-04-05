@@ -6,17 +6,20 @@ import { loadSlim } from "@tsparticles/slim";
 import { useTheme } from "next-themes";
 
 let enginePromise: Promise<void> | null = null;
+let engineFailed = false;
 
 export default function ParticleBackground() {
   const { resolvedTheme } = useTheme();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (engineFailed) return;
     if (!enginePromise) {
       enginePromise = initParticlesEngine(async (engine) => {
         await loadSlim(engine);
       }).catch((err) => {
         console.error("[ParticleBackground] engine init failed:", err);
+        engineFailed = true;
         enginePromise = null;
       });
     }

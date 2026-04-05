@@ -20,6 +20,8 @@ const cardVariants = {
 export default function ProjectCard({ project }: { project: Project }) {
   const [imgError, setImgError] = useState(false);
   const isProfessional = project.category === "professional";
+  const safeLiveUrl = safeHref(project.liveUrl);
+  const safeRepoUrl = safeHref(project.repoUrl);
 
   return (
     <motion.div
@@ -75,11 +77,11 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        {!isProfessional && (safeHref(project.liveUrl) || safeHref(project.repoUrl)) && (
+        {!isProfessional && (safeLiveUrl || safeRepoUrl) && (
           <div className="mt-5 flex items-center gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            {safeHref(project.liveUrl) && (
+            {safeLiveUrl && (
               <a
-                href={safeHref(project.liveUrl)}
+                href={safeLiveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-accent px-3 py-1.5 font-body text-sm text-accent transition-colors hover:bg-accent hover:text-white"
@@ -88,9 +90,9 @@ export default function ProjectCard({ project }: { project: Project }) {
                 Live Demo
               </a>
             )}
-            {safeHref(project.repoUrl) && (
+            {safeRepoUrl && (
               <a
-                href={safeHref(project.repoUrl)}
+                href={safeRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-body text-sm text-text-muted transition-colors hover:border-accent hover:text-accent"
