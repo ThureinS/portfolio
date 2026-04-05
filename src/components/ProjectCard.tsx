@@ -6,6 +6,7 @@ import { ExternalLink } from "lucide-react";
 import { GitHubIcon } from "./SocialLinks";
 import type { Project } from "@/data/projects";
 import { useState } from "react";
+import { safeHref } from "@/lib/utils";
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -74,11 +75,11 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        {!isProfessional && (project.liveUrl || project.repoUrl) && (
+        {!isProfessional && (safeHref(project.liveUrl) || safeHref(project.repoUrl)) && (
           <div className="mt-5 flex items-center gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            {project.liveUrl && (
+            {safeHref(project.liveUrl) && (
               <a
-                href={project.liveUrl}
+                href={safeHref(project.liveUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-accent px-3 py-1.5 font-body text-sm text-accent transition-colors hover:bg-accent hover:text-white"
@@ -87,9 +88,9 @@ export default function ProjectCard({ project }: { project: Project }) {
                 Live Demo
               </a>
             )}
-            {project.repoUrl && (
+            {safeHref(project.repoUrl) && (
               <a
-                href={project.repoUrl}
+                href={safeHref(project.repoUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-body text-sm text-text-muted transition-colors hover:border-accent hover:text-accent"

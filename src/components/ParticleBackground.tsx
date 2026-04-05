@@ -15,9 +15,12 @@ export default function ParticleBackground() {
     if (!enginePromise) {
       enginePromise = initParticlesEngine(async (engine) => {
         await loadSlim(engine);
+      }).catch((err) => {
+        console.error("[ParticleBackground] engine init failed:", err);
+        enginePromise = null;
       });
     }
-    enginePromise.then(() => setReady(true));
+    enginePromise?.then(() => setReady(true));
   }, []);
 
   const options = useMemo(

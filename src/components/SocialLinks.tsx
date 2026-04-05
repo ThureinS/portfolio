@@ -1,6 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/data/siteConfig";
+import { safeHref } from "@/lib/utils";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -44,24 +45,28 @@ export { GitHubIcon, LinkedInIcon };
 export default function SocialLinks() {
   return (
     <div className="flex items-center gap-3">
-      <a
-        href={siteConfig.socials.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub profile"
-        className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
-      >
-        <GitHubIcon className="h-5 w-5" />
-      </a>
-      <a
-        href={siteConfig.socials.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="LinkedIn profile"
-        className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
-      >
-        <LinkedInIcon className="h-5 w-5" />
-      </a>
+      {safeHref(siteConfig.socials.github) && (
+        <a
+          href={safeHref(siteConfig.socials.github)!}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
+        >
+          <GitHubIcon className="h-5 w-5" />
+        </a>
+      )}
+      {safeHref(siteConfig.socials.linkedin) && (
+        <a
+          href={safeHref(siteConfig.socials.linkedin)!}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
+        >
+          <LinkedInIcon className="h-5 w-5" />
+        </a>
+      )}
     </div>
   );
 }
