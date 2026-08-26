@@ -30,6 +30,13 @@ export default function ParticleBackground() {
     () => ({
       fullScreen: false,
       fpsLimit: 60,
+      motion: {
+        disable: false,
+        reduce: {
+          value: true,
+          factor: 4,
+        },
+      },
       interactivity: {
         events: {
           onHover: { enable: true, mode: "repulse" as const },

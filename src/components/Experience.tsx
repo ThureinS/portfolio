@@ -22,7 +22,6 @@ export default function Experience() {
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    skipInitialAnimation: true,
   });
 
   return (

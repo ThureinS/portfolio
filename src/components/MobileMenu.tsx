@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useDialogA11y } from "@/lib/useDialogA11y";
 import { navLinks } from "@/data/siteConfig";
 
 interface MobileMenuProps {
@@ -10,16 +11,8 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
+  const panelRef = useRef<HTMLElement>(null);
+  useDialogA11y(isOpen, panelRef, onClose);
 
   return (
     <AnimatePresence>
@@ -34,6 +27,11 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             onClick={onClose}
           />
           <motion.nav
+            ref={panelRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

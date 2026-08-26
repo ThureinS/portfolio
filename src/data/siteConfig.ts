@@ -7,7 +7,7 @@ export const siteConfig = {
     github: "https://github.com/ThureinS",
     linkedin: "https://www.linkedin.com/in/thurein-soe-16b36224a/",
   },
-  resumeFileName: "Thurein Soe — CV.pdf",
+  resumeFileName: "thurein-soe-cv.pdf",
 } as const;
 
 export const navLinks = [

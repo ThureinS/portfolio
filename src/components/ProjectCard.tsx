@@ -2,8 +2,9 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Play } from "lucide-react";
 import { GitHubIcon } from "./SocialLinks";
+import LiveDemoModal from "./LiveDemoModal";
 import type { Project } from "@/data/projects";
 import { useState } from "react";
 import { safeHref } from "@/lib/utils";
@@ -19,7 +20,7 @@ const cardVariants = {
 
 export default function ProjectCard({ project }: { project: Project }) {
   const [imgError, setImgError] = useState(false);
-  const isProfessional = project.category === "professional";
+  const [demoOpen, setDemoOpen] = useState(false);
   const safeLiveUrl = safeHref(project.liveUrl);
   const safeRepoUrl = safeHref(project.repoUrl);
 
@@ -31,25 +32,23 @@ export default function ProjectCard({ project }: { project: Project }) {
       className="group overflow-hidden rounded-xl border border-border bg-card-bg transition-all duration-300 hover:border-accent/30 hover:shadow-[var(--shadow-card-hover)]"
       style={{ boxShadow: "var(--shadow-card)" }}
     >
-      {isProfessional && (
-        <div className="relative aspect-video w-full overflow-hidden bg-bg-secondary">
-          {project.image && !imgError ? (
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              onError={() => setImgError(true)}
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center">
-              <span className="font-display text-lg font-semibold text-text-muted">
-                {project.title}
-              </span>
-            </div>
-          )}
-        </div>
-      )}
+      <div className="relative aspect-video w-full overflow-hidden bg-bg-secondary">
+        {project.image && !imgError ? (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center">
+            <span className="font-display text-lg font-semibold text-text-muted">
+              {project.title}
+            </span>
+          </div>
+        )}
+      </div>
 
       <div className="p-6">
         <h3 className="font-display text-xl font-semibold text-text">
@@ -77,8 +76,17 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        {!isProfessional && (safeLiveUrl || safeRepoUrl) && (
-          <div className="mt-5 flex items-center gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        {(safeLiveUrl || safeRepoUrl) && (
+          <div className="mt-5 flex items-center gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            {safeLiveUrl && (
+              <button
+                onClick={() => setDemoOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent bg-accent px-3 py-1.5 font-body text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <Play className="h-3.5 w-3.5" />
+                Preview
+              </button>
+            )}
             {safeLiveUrl && (
               <a
                 href={safeLiveUrl}
@@ -104,6 +112,15 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </div>
+
+      {safeLiveUrl && (
+        <LiveDemoModal
+          isOpen={demoOpen}
+          url={safeLiveUrl}
+          title={project.title}
+          onClose={() => setDemoOpen(false)}
+        />
+      )}
     </motion.div>
   );
 }

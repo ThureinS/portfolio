@@ -26,6 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    "https://portfolio-eta-seven-mh55dka0n5.vercel.app"
+  ),
   title: "Thurein Soe — Frontend & Full-Stack Developer",
   description:
     "Thurein Soe is a frontend and full-stack developer based in Yangon, Myanmar. Building with React, Next.js, Vue.js, TypeScript, and Laravel. Explore projects, experience, and skills.",
@@ -33,10 +36,16 @@ export const metadata: Metadata = {
     title: "Thurein Soe — Frontend & Full-Stack Developer",
     description:
       "Frontend and full-stack developer based in Yangon. Building with React, Next.js, Vue.js, TypeScript, and Laravel.",
-    url: "https://thurein.dev",
+    url: "https://portfolio-eta-seven-mh55dka0n5.vercel.app",
     siteName: "Thurein Soe",
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Thurein Soe — Frontend & Full-Stack Developer",
+    description:
+      "Frontend and full-stack developer based in Yangon. Building with React, Next.js, Vue.js, TypeScript, and Laravel.",
   },
   robots: {
     index: true,

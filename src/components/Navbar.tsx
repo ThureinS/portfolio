@@ -19,7 +19,6 @@ export default function Navbar() {
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
     damping: 50,
-    skipInitialAnimation: true,
   });
 
   useEffect(() => {
@@ -115,6 +114,8 @@ export default function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent md:hidden"
             >
