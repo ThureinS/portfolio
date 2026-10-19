@@ -77,10 +77,12 @@ export default function ParticleBackground() {
   if (!ready) return null;
 
   return (
-    <Particles
-      id="hero-particles"
-      options={options}
-      className="absolute inset-0 -z-10"
-    />
+    <div aria-hidden="true">
+      <Particles
+        id="hero-particles"
+        options={options}
+        className="absolute inset-0 -z-10"
+      />
+    </div>
   );
 }

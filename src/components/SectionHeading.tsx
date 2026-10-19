@@ -16,7 +16,7 @@ export default function SectionHeading({ title }: SectionHeadingProps) {
       className="mb-16"
     >
       <div className="flex items-center gap-4">
-        <span className="block h-[3px] w-8 rounded-full bg-accent" />
+        <span className="block h-[3px] w-8 rounded-full bg-accent" aria-hidden="true" />
         <h2 className="font-display text-3xl font-semibold tracking-tight text-text md:text-4xl">
           {title}
         </h2>

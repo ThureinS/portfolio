@@ -67,6 +67,7 @@ export default function Navbar() {
       <motion.div
         style={{ scaleX, transformOrigin: "left" }}
         className="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-accent"
+        aria-hidden="true"
       />
 
       <header
@@ -77,7 +78,10 @@ export default function Navbar() {
             : "border-transparent backdrop-blur-md bg-bg/80"
         )}
       >
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <nav
+          aria-label="Main navigation"
+          className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+        >
           <a
             href="#about"
             className="font-display text-xl font-bold text-accent"

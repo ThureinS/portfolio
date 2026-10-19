@@ -30,11 +30,12 @@ export default function Experience() {
         <SectionHeading title="Experience" />
 
         <div ref={timelineRef} className="relative ml-2.5">
-          <div className="absolute left-0 top-0 bottom-0 w-px bg-border" />
+          <div className="absolute left-0 top-0 bottom-0 w-px bg-border" aria-hidden="true" />
 
           <motion.div
             style={{ scaleY: smoothProgress, transformOrigin: "top" }}
             className="absolute left-0 top-0 bottom-0 w-px bg-accent"
+            aria-hidden="true"
           />
 
           <motion.div

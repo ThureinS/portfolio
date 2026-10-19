@@ -71,6 +71,7 @@ export default function LiveDemoModal({
               src={url}
               title={`${title} live preview`}
               loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms"
               className="h-full w-full flex-1 bg-white"
             />
           </motion.div>

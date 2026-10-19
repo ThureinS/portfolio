@@ -38,6 +38,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             src={project.image}
             alt={project.title}
             fill
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             onError={() => setImgError(true)}
           />
@@ -77,7 +78,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {(safeLiveUrl || safeRepoUrl) && (
-          <div className="mt-5 flex items-center gap-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <div className="mt-5 flex flex-wrap items-center gap-3 opacity-100 translate-y-0 transition-all duration-300 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus-within:opacity-100 md:group-focus-within:translate-y-0">
             {safeLiveUrl && (
               <button
                 onClick={() => setDemoOpen(true)}

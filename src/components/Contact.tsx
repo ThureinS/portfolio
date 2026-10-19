@@ -21,7 +21,7 @@ export default function Contact() {
 
           <a
             href={`mailto:${siteConfig.email}`}
-            className="animate-pulse-border mt-8 inline-flex items-center gap-2 rounded-lg border-2 border-accent px-6 py-3 font-body text-base font-medium text-accent transition-all hover:-translate-y-0.5 hover:bg-accent hover:text-white hover:animate-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg border-2 border-accent px-6 py-3 font-body text-base font-medium text-accent transition-all hover:-translate-y-0.5 hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Mail className="h-5 w-5" />
             Say Hello

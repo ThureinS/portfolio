@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portfolio-eta-seven-mh55dka0n5.vercel.app/sitemap.xml

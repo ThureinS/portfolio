@@ -1,12 +1,12 @@
 import { ArrowUp } from "lucide-react";
+import { siteConfig } from "@/data/siteConfig";
 
 export default function Footer() {
   return (
     <footer className="border-t border-border py-8">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
         <p className="font-body text-sm text-text-muted">
-          &copy; {new Date().getFullYear()} Thurein Soe. Built with Next.js
-          &amp; Tailwind CSS.
+          &copy; {new Date().getFullYear()}{" "}{siteConfig.name}. Built with Next.js &amp; Tailwind CSS.
         </p>
         <a
           href="#about"

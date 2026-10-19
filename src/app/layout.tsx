@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import LenisProvider from "@/components/LenisProvider";
+import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -26,23 +27,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    "https://portfolio-eta-seven-mh55dka0n5.vercel.app"
-  ),
-  title: "Thurein Soe — Frontend & Full-Stack Developer",
+  metadataBase: new URL(siteConfig.url),
+  title: `${siteConfig.name} — Frontend & Full-Stack Developer`,
   description:
-    "Thurein Soe is a frontend and full-stack developer based in Yangon, Myanmar. Building with React, Next.js, Vue.js, TypeScript, and Laravel. Explore projects, experience, and skills.",
+    `${siteConfig.name} is a frontend and full-stack developer based in ${siteConfig.location}. Building with React, Next.js, Vue.js, TypeScript, and Laravel. Explore projects, experience, and skills.`,
   openGraph: {
-    title: "Thurein Soe — Frontend & Full-Stack Developer",
+    title: `${siteConfig.name} — Frontend & Full-Stack Developer`,
     description:
-      "Frontend and full-stack developer based in Yangon. Building with React, Next.js, Vue.js, TypeScript, and Laravel.",
-    url: "https://portfolio-eta-seven-mh55dka0n5.vercel.app",
-    siteName: "Thurein Soe",
+      `Frontend and full-stack developer based in ${siteConfig.location}. Building with React, Next.js, Vue.js, TypeScript, and Laravel.`,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Thurein Soe — Frontend & Full-Stack Developer",
     description:
       "Frontend and full-stack developer based in Yangon. Building with React, Next.js, Vue.js, TypeScript, and Laravel.",
