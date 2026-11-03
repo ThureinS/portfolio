@@ -48,10 +48,31 @@ export const projects: Project[] = [
     image: "/images/projects/booking.png",
   },
   {
+    title: "Solidify (2-7-30)",
+    description:
+      "Production-grade spaced repetition engine implementing the 2-7-30 review algorithm (Fixed & Adaptive forgetting curves). Engineered with layered architecture, JWT rotating auth, database query optimization (EXPLAIN ANALYZE), and an isolated asynchronous email queue worker via Redis & BullMQ.",
+    impact:
+      "133/133 unit tests passed (Vitest), comprehensive Swagger/OpenAPI documentation, Docker Compose local orchestration, and verified zero-eviction Redis queue reliability.",
+    techTags: [
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Vitest",
+      "Docker",
+    ],
+    category: "personal",
+    image: "/images/projects/solidify.png",
+    liveUrl: "https://solidify-with-2-7-30-7dc4.vercel.app",
+    repoUrl: "https://github.com/ThureinS/solidify-with-2-7-30",
+  },
+  {
     title: "Kalendar",
     description:
       "Next.js App Router project with authentication, database integrations, reusable shadcn/ui components, and production deployment on Vercel.",
-    techTags: ["Next.js", "React", "shadcn/ui", "TypeScript", "Vercel"],
+    techTags: ["Next.js", "React", "Drizzle ORM", "Neon Postgres", "shadcn/ui"],
     category: "personal",
     image: "/images/projects/kalendar.png",
     liveUrl: "https://kalender-tau.vercel.app/",
@@ -61,7 +82,7 @@ export const projects: Project[] = [
     title: "HireHarbor",
     description:
       "React application with job-board features, deployed workflow, and documented setup with security considerations. Built to demonstrate end-to-end React project ownership.",
-    techTags: ["React", "JavaScript", "Vercel"],
+    techTags: ["React", "Vite", "Supabase", "Tailwind CSS", "Clerk"],
     category: "personal",
     image: "/images/projects/hireharbor.png",
     liveUrl: "https://hire-harbor-roan.vercel.app/",

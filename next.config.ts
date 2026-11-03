@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
               "img-src 'self' data:",
               "font-src 'self'",
               "connect-src 'self'",
-              "frame-src 'self' https://kalender-tau.vercel.app https://hire-harbor-roan.vercel.app",
+              "frame-src 'self' https://kalender-tau.vercel.app https://hire-harbor-roan.vercel.app https://solidify-with-2-7-30-7dc4.vercel.app",
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",
