@@ -1,0 +1,162 @@
+/* Experience and Contact: after the ride, at night */
+#after {
+  position: relative;
+  padding-top: clamp(48px, 6vw, 96px);
+}
+
+#after section {
+  padding: 0 var(--side);
+}
+
+#after h2,
+.last h1 {
+  margin: 0 0 36px;
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.018em;
+}
+
+#experience {
+  scroll-margin-top: 84px;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+}
+
+.jobs li {
+  position: relative;
+  padding: 44px clamp(24px, 4vw, 64px) 0 0;
+}
+
+.jobs li::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: var(--line);
+}
+
+.jobs li:last-child::before {
+  right: auto;
+  width: 0;
+}
+
+.jobs li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 25px;
+  border: 5px solid var(--line);
+  border-radius: 50%;
+  background: var(--night);
+}
+
+.jobs li:first-child::after {
+  background: var(--current);
+}
+
+.jobs h3 {
+  margin-bottom: 10px;
+  font-size: clamp(24px, 2vw, 32px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.jobs dl {
+  margin: 0 0 14px;
+}
+
+.jobs dl div + div {
+  margin-top: 8px;
+}
+
+.jobs dt {
+  color: var(--line);
+  font-weight: 700;
+}
+
+.jobs dd {
+  margin: 0;
+}
+
+.jobs p {
+  max-width: 34em;
+}
+
+/* The last page fills one screen: the text on top, the parked bus below */
+.last {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 480px;
+  overflow: clip;
+}
+
+#after .last {
+  margin-top: clamp(40px, 5vw, 80px);
+}
+
+.last section {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: clamp(84px, 13svh, 130px) var(--side) 0;
+}
+
+#after .last section {
+  padding-top: clamp(84px, 13svh, 130px);
+}
+
+.last h1,
+#after .last h2 {
+  margin-bottom: clamp(10px, 2svh, 24px);
+}
+
+.mail {
+  font-size: clamp(23px, 2.8vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.last .links {
+  margin-top: 14px;
+}
+
+.parked-bus {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+@media (max-width: 700px) {
+  .jobs {
+    grid-template-columns: 1fr;
+  }
+
+  .jobs li {
+    padding: 0 0 38px 42px;
+  }
+
+  .jobs li::before {
+    top: 8px;
+    right: auto;
+    bottom: -8px;
+    left: 15px;
+    width: 5px;
+    height: auto;
+  }
+
+  .jobs li:last-child::before {
+    display: none;
+  }
+}

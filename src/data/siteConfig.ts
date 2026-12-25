@@ -1,20 +1,40 @@
 export const siteConfig = {
   name: "Thurein Soe",
-  tagline: "Frontend Developer · Full-Stack Contributor",
+  role: "Full-Stack Developer",
+  intro:
+    "Full-stack developer with over two years of experience, mainly in Laravel, Vue and React. Based in Pattaya, Thailand.",
   email: "thureinjarvis@gmail.com",
-  location: "Yangon, Myanmar",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-eta-seven-mh55dka0n5.vercel.app",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://portfolio-eta-seven-mh55dka0n5.vercel.app",
   socials: {
     github: "https://github.com/ThureinS",
-    linkedin: "https://www.linkedin.com/in/thurein-soe-16b36224a/",
+    linkedin: "https://linkedin.com/in/thurein-soe-16b36224a",
   },
-  resumeFileName: "thurein-soe-cv.pdf",
 } as const;
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#ycs", wideOnly: true },
+  { label: "Experience", href: "/#experience", wideOnly: true },
+  { label: "Contact", href: "/#contact", wideOnly: false },
 ] as const;
+
+/** The same CV with and without a photo. */
+export const cvDownload = {
+  label: "Download CV",
+  files: [
+    { label: "Without photo", href: "/thurein-soe-cv.pdf" },
+    { label: "With photo", href: "/thurein-soe-cv-photo.pdf" },
+  ],
+} as const;
+
+export const headings = {
+  experience: "Experience",
+  contact: "Write to me",
+} as const;
+
+export const notFoundText = {
+  title: "Page not found",
+  text: "Sorry, the page you are looking for doesn't exist or has been moved.",
+  back: "Back to home",
+} as const;

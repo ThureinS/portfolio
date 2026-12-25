@@ -1,88 +1,30 @@
-# Thurein Soe — Developer Portfolio
+# Thurein Soe, portfolio
 
-A single-page developer portfolio built with Next.js 16, Tailwind CSS v4, and Motion for React. Features interactive particle backgrounds, smooth scroll, parallax effects, and expressive section animations.
+One page. A red baht bus drives through a city from morning to night while you scroll, and stops at four projects.
 
-**Live:** _Coming soon (Vercel)_
+Built with Next.js 16 (App Router), React 19 and TypeScript. The city is SVG that the code draws itself; there is no animation or styling library.
 
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Framework | Next.js 16 (App Router) |
-| Styling | Tailwind CSS v4 (CSS-native config) |
-| Animation | Motion for React v12 |
-| Particles | @tsparticles/react + @tsparticles/slim |
-| Smooth Scroll | Lenis |
-| Dark Mode | next-themes |
-| Icons | lucide-react + inline SVG |
-| Language | TypeScript (strict) |
-| Fonts | Outfit, IBM Plex Sans, JetBrains Mono (self-hosted via next/font) |
-
-## Getting Started
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+`npm run build` and `npm run lint` check it.
 
-## Project Structure
+## Where things are
 
-```
-src/
-├── app/           # Next.js App Router (layout, page, global CSS)
-├── components/    # All React components (22 files)
-├── data/          # Static content (site config, skills, experience, projects)
-└── lib/           # Shared utilities (cn, safeHref)
-```
+| Path | What |
+|---|---|
+| `src/data/` | All text: name and links, projects, demos, experience, signs in the city |
+| `src/components/` | Header, cards, Experience, Contact and the small demos |
+| `src/lib/city/` | The city: `shapes` and `buildings` draw it, `ride` moves it with the scroll |
+| `src/styles/` | Styles of the ride, the cards and the part after the ride |
+| `next.config.ts` | Security headers |
 
-## Features
+## Good to know
 
-- Interactive tsparticles hero background with mouse repulse
-- Word-by-word text reveal animation
-- Mouse-tracking photo tilt effect (CSS transforms + spring physics)
-- Smooth scroll via Lenis with anchor link support
-- Scroll progress bar in navbar
-- Sliding active section indicator
-- Scroll-driven timeline fill animation
-- Per-section entry animations (slide, scale, rotate variations)
-- Dynamic card shadows with hover glow
-- Tech tag ripple effect on card hover
-- Parallax decorative layers between sections
-- Dark/light mode with CSS custom property theming
-- CTA pulse border animation
-- Fully responsive (mobile-first)
-- Accessible (semantic HTML, skip-to-content, aria-labels, focus-visible)
-- Security hardened (CSP, X-Frame-Options, URL sanitization, pinned deps)
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Production build |
-| `npm run start` | Serve production build |
-| `npm run lint` | Run ESLint |
-
-## Documentation
-
-| File | Contents |
-|------|----------|
-| `docs/DEVELOPMENT.md` | Decision journal — why every technical choice was made |
-| `docs/superpowers/specs/` | Design spec from brainstorming session |
-| `docs/superpowers/plans/` | Implementation plan (13 tasks) |
-| `security-audit-report.md` | Full OWASP/NIST security audit results |
-
-## Placeholder Files
-
-Replace these before deploying:
-
-| File | Status |
-|------|--------|
-| `public/images/profile.jpg` | Add your photo |
-| `public/images/projects/*.png` | Add project screenshots |
-
-## License
-
-Private.
+- The text is in the HTML, so the page is readable without JavaScript.
+- With reduced motion the picture changes from stop to stop, without the ride.
+- `src/app/opengraph-image.png` is a picture of the first screen at 1200x630. Take a new one when the first screen changes.

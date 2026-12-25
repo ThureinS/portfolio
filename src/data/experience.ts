@@ -1,47 +1,34 @@
-export interface ExperienceItem {
+export interface Job {
   company: string;
-  role: string;
-  period: string;
-  type: "full-time" | "volunteer";
-  description: string;
-  highlight?: string;
+  titles: { title: string; dates: string }[];
+  text: string;
 }
 
-export const experiences: ExperienceItem[] = [
+export const jobs: Job[] = [
   {
     company: "Doh Eain",
-    role: "Frontend Developer → Full-Stack Contributor & Scrum Master",
-    period: "Feb 2025 — Present",
-    type: "full-time",
-    description:
-      "Delivering production features end-to-end across 3 platforms. Owned the full feature lifecycle — Figma design to Vue.js/React frontend to Laravel API to production deployment. Led server migrations, initiated TypeScript adoption, and mentored newer team members.",
-    highlight:
-      "10+ production features shipped. 3 server migrations led. 4.5/5 performance review.",
+    titles: [
+      { title: "Full-Stack Developer", dates: "Jul 2026 to now" },
+      { title: "Frontend Developer", dates: "Feb 2025 to Jul 2026" },
+    ],
+    text: "I joined as a front-end developer and grew into looking after the whole platform, from building features to running the servers.",
+  },
+  {
+    company: "A bank",
+    titles: [
+      { title: "Senior Functional Support", dates: "Dec 2023 to Feb 2025" },
+      { title: "Functional Support", dates: "Dec 2021 to Dec 2023" },
+    ],
+    text: "I wrote SQL reports that teams used for daily work and decisions, and worked with other teams to solve problems in the core banking system.",
   },
   {
     company: "Sa Map",
-    role: "Frontend Web Developer",
-    period: "Aug 2024 — Mar 2025",
-    type: "volunteer",
-    description:
-      "Built frontend UI for in-house web projects in an async cross-functional team with PMs, designers, and backend developers.",
-  },
-  {
-    company: "Code Mal",
-    role: "Frontend Web Developer",
-    period: "Sep 2024 — Mar 2025",
-    type: "volunteer",
-    description:
-      "Contributed to frontend development and participated in product roadmap brainstorming with the tech team.",
-  },
-  {
-    company: "Abank",
-    role: "Functional Support → Senior Functional Support",
-    period: "Dec 2021 — Feb 2025",
-    type: "full-time",
-    description:
-      "Supported business-critical core banking operations — incident investigation, user maintenance, and cross-team coordination. Created SQL reports using Oracle DBMS, building early data and systems fluency.",
-    highlight:
-      "3+ years in banking operations. Built foundation in SQL, systems thinking, and working under pressure.",
+    titles: [
+      {
+        title: "Frontend Web Developer, volunteer",
+        dates: "Aug 2024 to Mar 2025",
+      },
+    ],
+    text: "I built the first pages of a learning management system in React, as part of a team.",
   },
 ];

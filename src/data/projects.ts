@@ -1,91 +1,73 @@
+export type ProjectId = "ycs" | "solidify" | "kalender" | "hire";
+
 export interface Project {
-  title: string;
-  description: string;
-  impact?: string;
-  techTags: string[];
-  category: "professional" | "personal";
-  image?: string;
-  liveUrl?: string;
-  repoUrl?: string;
+  id: ProjectId;
+  name: string;
+  /** Shorter name for the bus stop on a phone. */
+  shortName?: string;
+  what: string;
+  /** Second line, hidden on small screens. */
+  did?: string;
+  stack: string;
+  live: string;
+  code?: string;
+  picture?: { src: string; alt: string; width: number; height: number };
 }
 
+export const cardText = {
+  show: "Show",
+  picture: "Picture",
+  demo: "Try it",
+  open: "Open",
+  code: "Read the code",
+} as const;
+
+/** In the order of the bus stops. */
 export const projects: Project[] = [
   {
-    title: "Alumni/Capstone Projects Platform",
-    description:
-      "Full-stack feature built end-to-end: submission flow, detail views, showcase with search and filtering, plus a complete admin management interface for CRUD and curation.",
-    impact:
-      "Enabled YCS to publicly showcase alumni outcomes for the first time, reducing manual coordination and increasing platform usefulness.",
-    techTags: ["Vue.js", "Laravel", "Inertia.js", "Tailwind CSS", "PostgreSQL"],
-    category: "professional",
-    image: "/images/projects/capstone.png",
+    id: "ycs",
+    name: "Young City Shapers",
+    shortName: "YCS",
+    what: "The platform I work on at Doh Eain, where students take courses and can meet with mentors.",
+    did: "I designed and built the mentorship system, from matching to progress reports, and moved the live site to a new hosting provider.",
+    stack: "Laravel, Vue, TypeScript, MySQL, Redis, Docker",
+    live: "https://youngcityshapers.com",
+    picture: {
+      src: "/images/ycs.jpg",
+      alt: "Home page of Young City Shapers",
+      width: 1000,
+      height: 625,
+    },
   },
   {
-    title: "Ambassador Badge System",
-    description:
-      "Designed and shipped a complete recognition system — database schema, backend logic, admin tooling for badge CRUD and assignment, and student-facing display. Deployed to production and stabilized through iteration.",
-    impact:
-      "Recognition became scalable and admin-operable without engineering dependency.",
-    techTags: ["Vue.js", "Laravel", "MySQL", "Figma"],
-    category: "professional",
-    image: "/images/projects/badge.png",
+    id: "solidify",
+    name: "Solidify",
+    what: "A study app that reminds you what to review and when. Each topic comes back after 2, 7 and 30 days.",
+    did: "I built the whole app, from the React front end to the API and the database behind it.",
+    stack: "React, Node.js, Express, PostgreSQL, Docker",
+    live: "https://solidify-with-2-7-30-7dc4.vercel.app",
+    code: "https://github.com/ThureinS/solidify-with-2-7-30",
+    picture: {
+      src: "/images/solidify.jpg",
+      alt: "The study app with the reviews that are due today",
+      width: 1200,
+      height: 750,
+    },
   },
   {
-    title: "Booking Journey & Infrastructure",
-    description:
-      "Hardened the mentor booking flow end-to-end: cancel/reschedule, Google Calendar integration, automated reminder emails, OAuth security fixes. Built a staging environment and led 3 production server migrations (DigitalOcean → Hetzner) with security hardening.",
-    impact:
-      "Reduced production risk, restored broken OAuth flows, and made high-risk deployments safe through staging-first validation.",
-    techTags: [
-      "Laravel",
-      "Vue.js",
-      "Nginx",
-      "Linux",
-      "Google OAuth",
-      "Supervisor",
-    ],
-    category: "professional",
-    image: "/images/projects/booking.png",
+    id: "kalender",
+    name: "Kalender",
+    what: "A booking app where you share a link, people pick a free time, and the meeting goes into your Google Calendar.",
+    stack: "Next.js, TypeScript, PostgreSQL",
+    live: "https://kalender-tau.vercel.app",
+    code: "https://github.com/ThureinS/kalender",
   },
   {
-    title: "Solidify (2-7-30)",
-    description:
-      "Production-grade spaced repetition engine implementing the 2-7-30 review algorithm (Fixed & Adaptive forgetting curves). Engineered with layered architecture, JWT rotating auth, database query optimization (EXPLAIN ANALYZE), and an isolated asynchronous email queue worker via Redis & BullMQ.",
-    impact:
-      "133/133 unit tests passed (Vitest), comprehensive Swagger/OpenAPI documentation, Docker Compose local orchestration, and verified zero-eviction Redis queue reliability.",
-    techTags: [
-      "Node.js",
-      "Express",
-      "Prisma",
-      "PostgreSQL",
-      "Redis",
-      "BullMQ",
-      "Vitest",
-      "Docker",
-    ],
-    category: "personal",
-    image: "/images/projects/solidify.png",
-    liveUrl: "https://solidify-with-2-7-30-7dc4.vercel.app",
-    repoUrl: "https://github.com/ThureinS/solidify-with-2-7-30",
-  },
-  {
-    title: "Kalendar",
-    description:
-      "Next.js App Router project with authentication, database integrations, reusable shadcn/ui components, and production deployment on Vercel.",
-    techTags: ["Next.js", "React", "Drizzle ORM", "Neon Postgres", "shadcn/ui"],
-    category: "personal",
-    image: "/images/projects/kalendar.png",
-    liveUrl: "https://kalender-tau.vercel.app/",
-    repoUrl: "https://github.com/ThureinS/kalender",
-  },
-  {
-    title: "HireHarbor",
-    description:
-      "React application with job-board features, deployed workflow, and documented setup with security considerations. Built to demonstrate end-to-end React project ownership.",
-    techTags: ["React", "Vite", "Supabase", "Tailwind CSS", "Clerk"],
-    category: "personal",
-    image: "/images/projects/hireharbor.png",
-    liveUrl: "https://hire-harbor-roan.vercel.app/",
-    repoUrl: "https://github.com/ThureinS/hire-harbor",
+    id: "hire",
+    name: "HireHarbor",
+    what: "A job board where recruiters post jobs and candidates apply with a resume, with separate access for each role.",
+    stack: "React, Supabase",
+    live: "https://hire-harbor-roan.vercel.app",
+    code: "https://github.com/ThureinS/hire-harbor",
   },
 ];

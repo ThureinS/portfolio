@@ -1,25 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import ParkedBus from "@/components/ParkedBus";
+import { notFoundText, siteConfig } from "@/data/siteConfig";
+import "@/styles/after.css";
+
+export const metadata: Metadata = {
+  title: `${notFoundText.title}, ${siteConfig.name}`,
+};
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <span className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">
-        404 error
-      </span>
-      <h1 className="mt-4 font-display text-5xl font-bold tracking-tight text-text md:text-7xl">
-        Page not found
-      </h1>
-      <p className="mt-4 max-w-md font-body text-base text-text-muted">
-        Sorry, the page you are looking for doesn&apos;t exist or has been moved.
-      </p>
-      <Link
-        href="/"
-        className="mt-8 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-body text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Home
-      </Link>
-    </div>
+    <main className="last">
+      <section>
+        <h1>{notFoundText.title}</h1>
+        <p>{notFoundText.text}</p>
+        <p className="links">
+          <Link href="/">{notFoundText.back}</Link>
+        </p>
+      </section>
+      <ParkedBus />
+    </main>
   );
 }

@@ -1,0 +1,258 @@
+/* The bus ride: one sticky screen that the scroll drives through */
+#run {
+  position: relative;
+  height: 655svh;
+}
+
+#stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background: var(--morning);
+}
+
+#stage > * {
+  position: absolute;
+}
+
+.layer {
+  left: 0;
+  bottom: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.layer svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  overflow: visible;
+}
+
+#sun {
+  top: 0;
+  left: 0;
+  width: clamp(110px, 13vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+/* The sun has no place on the screen before the script has measured it */
+#stage:not([data-ready]) #sun {
+  visibility: hidden;
+}
+
+#dark {
+  inset: 0;
+  background: #5a55c8;
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+#hello {
+  inset: 0 0 auto;
+  padding: clamp(84px, 13svh, 150px) var(--side) 0;
+  color: var(--ink);
+  will-change: transform;
+}
+
+#hello > div {
+  animation: rise 1.1s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(60px);
+  }
+}
+
+h1 {
+  margin-left: -0.04em;
+  font-size: clamp(72px, 15.4vw, 290px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+#hello p {
+  max-width: 27em;
+  margin-top: clamp(18px, 3svh, 34px);
+  font-size: clamp(18px, 1.75vw, 27px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* The four stops, drawn as a bus line on the road */
+#route {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  color: var(--hd);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#route a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 26px 0;
+  text-decoration: none;
+}
+
+#route a::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: currentColor;
+}
+
+#route a:first-child::before {
+  left: 50%;
+}
+
+#route a:last-child::before {
+  right: 50%;
+}
+
+#route a::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: calc(50% - 6.5px);
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+#route a[aria-current]::after {
+  border-width: 2px;
+  background: var(--current);
+  scale: 1.6;
+}
+
+#route a:focus-visible {
+  outline-offset: -3px;
+}
+
+#route .short {
+  display: none;
+}
+
+.anchor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+@media (max-height: 700px) and (min-width: 721px) {
+  h1 {
+    font-size: min(15.4vw, 26svh);
+  }
+
+  #hello {
+    padding-top: 72px;
+  }
+}
+
+@media (max-width: 1000px) {
+  #sun {
+    width: 110px;
+  }
+
+  #route a {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 720px) {
+  h1 {
+    font-size: 28vw;
+    line-height: 0.78;
+    white-space: normal;
+  }
+
+  #hello p {
+    font-size: 18px;
+  }
+
+  #route a {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+
+  #route .short {
+    display: inline;
+  }
+
+  #route .long {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) and (max-height: 500px) {
+  h1 {
+    font-size: 15vw;
+    white-space: nowrap;
+  }
+
+  #hello {
+    padding-top: 66px;
+  }
+
+  #hello p {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hello > div {
+    animation: none;
+  }
+}
+
+/* Without JavaScript there is no ride: the text and the cards follow each other */
+@media (scripting: none) {
+  #hello > div {
+    animation: none;
+  }
+
+  #run,
+  #stage {
+    height: auto;
+  }
+
+  #stage,
+  #stage > * {
+    position: static;
+  }
+
+  #stage {
+    padding-bottom: 40px;
+  }
+
+  .layer,
+  #sun,
+  #dark,
+  #route {
+    display: none;
+  }
+
+  .anchor {
+    top: 50svh !important;
+  }
+}
