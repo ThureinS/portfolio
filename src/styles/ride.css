@@ -16,6 +16,12 @@
   position: absolute;
 }
 
+/* The drawing lies over the first screen, so clicks must go through it */
+.layer,
+#dark {
+  pointer-events: none;
+}
+
 .layer {
   left: 0;
   bottom: 0;
@@ -84,6 +90,15 @@ h1 {
   font-size: clamp(18px, 1.75vw, 27px);
   font-weight: 700;
   line-height: 1.35;
+}
+
+#hello a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 /* The four stops, drawn as a bus line on the road */

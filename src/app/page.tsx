@@ -4,7 +4,7 @@ import Experience from "@/components/Experience";
 import Header from "@/components/Header";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
-import { siteConfig } from "@/data/siteConfig";
+import { siteConfig, skipLink } from "@/data/siteConfig";
 import { STOPS } from "@/lib/city/stops";
 import "@/styles/ride.css";
 import "@/styles/cards.css";
@@ -22,6 +22,7 @@ export default function Home() {
                 <div>
                   <h1>{siteConfig.name}</h1>
                   <p>{siteConfig.intro}</p>
+                  <a href={skipLink.href}>{skipLink.label}</a>
                 </div>
               </div>
             }
