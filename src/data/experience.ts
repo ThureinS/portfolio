@@ -1,34 +1,70 @@
 export interface Job {
+  title: string;
   company: string;
-  titles: { title: string; dates: string }[];
-  text: string;
+  dates: string;
+  /** The title before a promotion at the same company. */
+  before?: { title: string; dates: string };
+  /** What the whole job was about, above the single points. */
+  summary?: string;
+  points: { label: string; text: string }[];
 }
 
 export const jobs: Job[] = [
   {
+    title: "Full-Stack Developer",
     company: "Doh Eain",
-    titles: [
-      { title: "Full-Stack Developer", dates: "Jul 2026 to now" },
-      { title: "Frontend Developer", dates: "Feb 2025 to Jul 2026" },
-    ],
-    text: "I joined as a front-end developer and grew into looking after the whole platform, from building features to running the servers.",
-  },
-  {
-    company: "A bank",
-    titles: [
-      { title: "Senior Functional Support", dates: "Dec 2023 to Feb 2025" },
-      { title: "Functional Support", dates: "Dec 2021 to Dec 2023" },
-    ],
-    text: "I wrote SQL reports that teams used for daily work and decisions, and worked with other teams to solve problems in the core banking system.",
-  },
-  {
-    company: "Sa Map",
-    titles: [
+    dates: "Jul 2026 to now",
+    before: { title: "Frontend Developer", dates: "Feb 2025 to Jul 2026" },
+    summary:
+      "I joined as a front-end developer and grew into looking after the whole platform, from building features to running the servers.",
+    points: [
       {
-        title: "Frontend Web Developer, volunteer",
-        dates: "Aug 2024 to Mar 2025",
+        label: "Features",
+        text: "Designed and built new features across the platform, including a mentorship system, events and an analytics dashboard for staff.",
+      },
+      {
+        label: "Servers",
+        text: "Moved three live servers to a new hosting provider and automated the deployments of the platform.",
+      },
+      {
+        label: "Security",
+        text: "Carried out security testing on the platform and strengthened its access control, login and input handling.",
+      },
+      {
+        label: "Code quality",
+        text: "Modernised an older codebase by moving it to TypeScript and the latest Laravel, and introduced automated testing and CI.",
+      },
+      {
+        label: "Built with",
+        text: "Laravel, Vue, TypeScript, MySQL, Redis, Docker",
       },
     ],
-    text: "I built the first pages of a learning management system in React, as part of a team.",
+  },
+  {
+    title: "Senior Functional Support",
+    company: "A bank",
+    dates: "Dec 2023 to Feb 2025",
+    before: { title: "Functional Support", dates: "Dec 2021 to Dec 2023" },
+    points: [
+      {
+        label: "Reports",
+        text: "Wrote and maintained SQL reports on an Oracle database, which internal teams used for daily operations and decisions.",
+      },
+      {
+        label: "Problems",
+        text: "Investigated problems in the core banking system and worked with other teams to solve them.",
+      },
+    ],
+  },
+  {
+    title: "Frontend Web Developer",
+    company: "Sa Map, volunteer",
+    dates: "Aug 2024 to Mar 2025",
+    points: [
+      {
+        label: "React",
+        text: "Built the first pages of a learning management system in React as part of a team, and made them responsive on desktop and mobile.",
+      },
+    ],
   },
 ];
