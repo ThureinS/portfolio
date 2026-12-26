@@ -1,30 +1,30 @@
 /** Text of the small demos inside the project cards. */
 
 export const solidifyDemo = {
+  topic: "HTTP status codes",
   today: "Today",
   // Each review counts from the one before it: 2 days, then 7 more, then 30 more.
   steps: [
     { label: "Learn", daysFromNow: 0 },
-    { label: "2 days", daysFromNow: 2 },
-    { label: "7 days", daysFromNow: 9 },
-    { label: "30 days", daysFromNow: 39 },
+    { label: "Review 1", daysFromNow: 2 },
+    { label: "Review 2", daysFromNow: 9 },
+    { label: "Review 3", daysFromNow: 39 },
   ],
-  note: "Learn it today, review it on time, and these are your dates.",
+  learn: "I learned it today",
+  review: "I reviewed it",
+  again: "Start again",
 } as const;
 
 export const kalenderDemo = {
-  groupLabel: "Ask for one hour starting at",
-  times: ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"],
-  /** Index of the taken hour in `times`. */
-  takenFrom: 2,
-  taken: "Taken",
-  refused: "Refused",
-  booked: "Booked",
-  start: "Pick a start time for a one-hour meeting.",
-  whenRefused: (time: string) =>
-    `${time} runs into the 10:00 meeting, so the database refuses it.`,
-  whenBooked: (time: string) =>
-    `${time} is free, so it goes into the calendar.`,
+  pick: "Pick a time",
+  calendar: "My calendar",
+  times: ["09:00", "10:00", "11:00"],
+  takenTime: "10:00",
+  taken: "Team meeting",
+  free: "Free",
+  booked: "Meeting with you",
+  start: "10:00 is taken, so nobody can pick it.",
+  whenBooked: (time: string) => `Booked. ${time} is now in my calendar.`,
 } as const;
 
 export const hireDemo = {

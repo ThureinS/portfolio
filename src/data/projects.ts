@@ -17,7 +17,7 @@ export interface Project {
 export const cardText = {
   show: "Show",
   picture: "Picture",
-  demo: "Try it",
+  demo: "How it works",
   open: "Open",
   code: "Read the code",
 } as const;

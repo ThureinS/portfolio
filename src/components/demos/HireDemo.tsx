@@ -28,7 +28,7 @@ export default function HireDemo() {
 
   return (
     <>
-      <div className="slots two" role="group" aria-label={hireDemo.groupLabel}>
+      <div className="slots" role="group" aria-label={hireDemo.groupLabel}>
         {hireDemo.roles.map((role, i) => (
           <button
             key={role.name}
