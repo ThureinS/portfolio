@@ -69,7 +69,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
         <p>{what}</p>
         {did && <p className="did">{did}</p>}
-        {stack && <p className="stack">{stack}</p>}
+        <p className="stack">{stack}</p>
         <p className="links">
           <a href={live} target="_blank" rel="noopener">
             {cardText.open} {name}

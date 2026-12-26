@@ -8,8 +8,7 @@ export interface Project {
   what: string;
   /** Second line, hidden on small screens. */
   did?: string;
-  /** Left out for YCS: its technologies stand in Experience. */
-  stack?: string;
+  stack: string;
   live: string;
   code?: string;
   picture?: { src: string; alt: string; width: number; height: number };
@@ -31,6 +30,7 @@ export const projects: Project[] = [
     shortName: "YCS",
     what: "The platform I work on at Doh Eain, where students take courses and can meet with mentors.",
     did: "I designed and built the mentorship system, from matching and session booking to progress reports.",
+    stack: "Laravel, Vue, TypeScript, MySQL, Redis, Docker",
     live: "https://youngcityshapers.com",
     picture: {
       src: "/images/ycs.jpg",
