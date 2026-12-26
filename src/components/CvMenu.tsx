@@ -35,7 +35,10 @@ export default function CvMenu() {
         if (next && !event.currentTarget.contains(next)) close();
       }}
     >
-      <summary>{cvDownload.label}</summary>
+      <summary aria-label={cvDownload.label}>
+        <span className="long">{cvDownload.label}</span>
+        <span className="short">{cvDownload.shortLabel}</span>
+      </summary>
       <ul>
         {cvDownload.files.map((file) => (
           <li key={file.href}>

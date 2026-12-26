@@ -15,19 +15,20 @@ export const siteConfig = {
 
 export const navLinks = [
   { label: "Work", href: "/#ycs", wideOnly: true },
-  { label: "Experience", href: "/#experience", wideOnly: true },
+  { label: "Experience", href: "/#experience", wideOnly: false },
   { label: "Contact", href: "/#contact", wideOnly: false },
 ] as const;
 
-/** First screen: the start of the ride, and the way past it. */
+/** First screen: the start of the ride, and the fast way past it. */
 export const heroLinks = {
   projects: { label: "See my projects", href: "#ycs" },
-  experience: { label: "Skip to my experience", href: "#experience" },
+  experience: { label: "My experience", href: "#experience" },
 } as const;
 
 /** The same CV with and without a photo. */
 export const cvDownload = {
   label: "Download CV",
+  shortLabel: "CV", // in the header on the phone
   files: [
     { label: "Without photo", href: "/thurein-soe-cv.pdf" },
     { label: "With photo", href: "/thurein-soe-cv-photo.pdf" },

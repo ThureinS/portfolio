@@ -1,19 +1,14 @@
 import CvMenu from "@/components/CvMenu";
-import { navLinks, siteConfig } from "@/data/siteConfig";
+import NavLinks from "@/components/NavLinks";
+import { siteConfig } from "@/data/siteConfig";
 
 export default function Header() {
   return (
     <header className="header">
-      <b className="name">{siteConfig.name}</b>
-      {navLinks.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          className={link.wideOnly ? "wide-only" : undefined}
-        >
-          {link.label}
-        </a>
-      ))}
+      <a className="name" href="#top">
+        {siteConfig.name}
+      </a>
+      <NavLinks />
       <CvMenu />
     </header>
   );

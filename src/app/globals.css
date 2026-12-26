@@ -94,6 +94,7 @@ button {
 .header .name {
   margin-right: auto;
   font-size: 19px;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -102,6 +103,12 @@ button {
   align-items: center;
   min-height: 44px;
   text-decoration: none;
+}
+
+.header > a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
 }
 
 [data-header="solid"] .header {
@@ -120,6 +127,10 @@ button {
 }
 
 .cv summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv .short {
   display: none;
 }
 
@@ -160,6 +171,22 @@ button {
   color: #fff;
 }
 
+/* The arrow says that the button opens a choice */
+.header .cv summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -4px 0 0 9px;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+}
+
+.header .cv[open] summary::after {
+  margin-top: 5px;
+  rotate: 225deg;
+}
+
 .header .cv summary:focus-visible {
   outline-color: var(--hd);
 }
@@ -192,15 +219,37 @@ button {
     gap: 16px;
     padding-top: 8px;
   }
+
+  .header .cv .long {
+    display: none;
+  }
+
+  .header .cv .short {
+    display: inline;
+  }
+}
+
+@media (max-width: 400px) {
+  .header {
+    gap: 12px;
+  }
+
+  .header .cv summary {
+    padding: 0 14px;
+  }
 }
 
 @media (max-width: 380px) {
   .header {
-    gap: 10px;
+    gap: 8px;
   }
 
   .header .cv summary {
-    padding: 0 12px;
+    padding: 0 10px;
+  }
+
+  .header .cv summary::after {
+    margin-left: 6px;
   }
 }
 
