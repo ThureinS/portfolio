@@ -57,7 +57,7 @@ export const projects: Project[] = [
   {
     id: "kalender",
     name: "Kalender",
-    what: "A booking app where you share a link, people pick a free time, and the meeting goes into your Google Calendar.",
+    what: "A booking app I built: you share a link, people pick a free time, and the meeting goes into your Google Calendar.",
     stack: "Next.js, TypeScript, PostgreSQL",
     live: "https://kalender-tau.vercel.app",
     code: "https://github.com/ThureinS/kalender",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
   {
     id: "hire",
     name: "HireHarbor",
-    what: "A job board where recruiters post jobs and candidates apply with a resume, with separate access for each role.",
+    what: "A job board I built, where recruiters post jobs and candidates apply with a resume, with separate access for each role.",
     stack: "React, Supabase",
     live: "https://hire-harbor-roan.vercel.app",
     code: "https://github.com/ThureinS/hire-harbor",

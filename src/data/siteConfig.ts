@@ -40,6 +40,9 @@ export const headings = {
   contact: "Write to me",
 } as const;
 
+/** Under the email address on the last page. */
+export const openTo = "Open to remote work and to relocation.";
+
 export const backToTop = "Back to top";
 
 export const notFoundText = {

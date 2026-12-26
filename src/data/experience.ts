@@ -16,7 +16,7 @@ export const jobs: Job[] = [
     dates: "Jul 2026 to now",
     before: { title: "Frontend Developer", dates: "Feb 2025 to Jul 2026" },
     summary:
-      "I joined as a front-end developer and grew into looking after the whole platform, from building features to running the servers.",
+      "I joined as a front-end developer and grew into looking after the whole Young City Shapers platform, from building features to running the servers.",
     points: [
       {
         label: "Features",
@@ -42,7 +42,7 @@ export const jobs: Job[] = [
   },
   {
     title: "Senior Functional Support",
-    company: "A bank",
+    company: "A bank, Yangon, Myanmar",
     dates: "Dec 2023 to Feb 2025",
     before: { title: "Functional Support", dates: "Dec 2021 to Dec 2023" },
     points: [

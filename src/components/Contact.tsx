@@ -1,7 +1,7 @@
 import BackToTop from "@/components/BackToTop";
 import CvMenu from "@/components/CvMenu";
 import ParkedBus from "@/components/ParkedBus";
-import { headings, siteConfig } from "@/data/siteConfig";
+import { headings, openTo, siteConfig } from "@/data/siteConfig";
 
 export default function Contact() {
   const { email, socials } = siteConfig;
@@ -12,6 +12,7 @@ export default function Contact() {
         <p className="mail">
           <a href={`mailto:${email}`}>{email}</a>
         </p>
+        <p className="open-to">{openTo}</p>
         <div className="links">
           <CvMenu />
           <a href={socials.github} target="_blank" rel="noopener">
