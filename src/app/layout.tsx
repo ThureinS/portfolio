@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Rethink_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
-const rethinkSans = Rethink_Sans({
-  subsets: ["latin"],
-  weight: ["500", "700", "800"],
+// One variable file for every weight. It stays in the repo, so a build does not need Google.
+const rethinkSans = localFont({
+  src: "../fonts/rethink-sans-latin.woff2",
+  weight: "500 800",
   display: "swap",
 });
 
