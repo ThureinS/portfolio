@@ -8,6 +8,13 @@
   --current: #e8321f;
   --card: #fff;
   --side: clamp(16px, 3.4vw, 52px);
+  /* The five text sizes, from a phone to a wide screen. Only the name in the
+     first screen has a size of its own, because it is part of the picture. */
+  --small: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
+  --text: clamp(1rem, 0.96rem + 0.17vw, 1.125rem);
+  --large: clamp(1.125rem, 1.02rem + 0.45vw, 1.5rem);
+  --title: clamp(1.625rem, 1.38rem + 1.25vw, 2.75rem);
+  --heading: clamp(2.25rem, 1.9rem + 2vw, 4rem);
   /* The ride changes these two between day and night */
   --hd: var(--ink);
   --dot: #fff;
@@ -27,7 +34,7 @@ body {
   overflow-x: clip;
   background: var(--night);
   color: #fff;
-  font-size: 17px;
+  font-size: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -69,7 +76,6 @@ button {
   flex-wrap: wrap;
   gap: 4px 24px;
   margin-top: 4px;
-  font-size: 17px;
   font-weight: 700;
 }
 
@@ -95,7 +101,6 @@ button {
 
 .header .name {
   margin-right: auto;
-  font-size: 19px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -237,11 +242,7 @@ button {
 
 @media (max-width: 350px) {
   .header {
-    font-size: 15px;
-  }
-
-  .header .name {
-    font-size: 16px;
+    font-size: var(--small);
   }
 }
 

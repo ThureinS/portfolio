@@ -87,7 +87,7 @@ h1 {
 #hello p {
   max-width: 27em;
   margin-top: clamp(18px, 3svh, 34px);
-  font-size: clamp(18px, 1.75vw, 27px);
+  font-size: var(--large);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -98,7 +98,6 @@ h1 {
   align-items: center;
   gap: 12px;
   margin-top: 14px;
-  font-size: 18px;
   font-weight: 700;
 }
 
@@ -132,7 +131,7 @@ h1 {
   display: flex;
   justify-content: center;
   color: var(--hd);
-  font-size: 16px;
+  font-size: var(--small);
   font-weight: 700;
 }
 
@@ -227,16 +226,11 @@ h1 {
     white-space: normal;
   }
 
-  #hello p {
-    font-size: 18px;
-  }
-
   /* Two buttons of the same width, side by side */
   .hero-links {
     display: grid;
     grid-template-columns: 1fr 1fr;
     max-width: 380px;
-    font-size: 17px;
   }
 
   .hero-links a {
@@ -246,7 +240,6 @@ h1 {
 
   #route a {
     padding-inline: 12px;
-    font-size: 15px;
   }
 
   #route .short {
@@ -270,7 +263,7 @@ h1 {
 
   #hello p {
     margin-top: 12px;
-    font-size: 16px;
+    font-size: var(--text);
   }
 
   .hero-links {

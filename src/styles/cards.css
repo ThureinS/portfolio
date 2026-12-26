@@ -84,7 +84,7 @@
 }
 
 .card h2 {
-  font-size: clamp(32px, 3.2vw, 46px);
+  font-size: var(--title);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -101,7 +101,7 @@
   padding: 0 12px;
   border: 2px solid var(--ink);
   background: none;
-  font-size: 15px;
+  font-size: var(--small);
   font-weight: 700;
 }
 
@@ -137,13 +137,12 @@
 .say {
   min-height: 2.7em;
   margin-top: 10px;
-  font-size: 15px;
+  font-size: var(--small);
   line-height: 1.35;
 }
 
 /* Solidify: a line of steps that fills up */
 .topic {
-  font-size: 19px;
   font-weight: 800;
 }
 
@@ -151,7 +150,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: 14px 0;
-  font-size: 14px;
+  font-size: var(--small);
   line-height: 1.25;
   text-align: center;
 }
@@ -188,7 +187,7 @@
   border-radius: 50%;
   background: #fff;
   color: var(--on);
-  font-size: 16px;
+  font-size: var(--small);
   font-weight: 800;
   line-height: 20px;
 }
@@ -210,7 +209,7 @@
 
 .steps b {
   display: block;
-  font-size: 15px;
+  font-size: var(--small);
 }
 
 .next {
@@ -228,7 +227,7 @@
   display: grid;
   grid-template-columns: 104px 1fr;
   gap: 6px 14px;
-  font-size: 14px;
+  font-size: var(--small);
   font-weight: 700;
 }
 
@@ -243,7 +242,7 @@
   border: 2px solid var(--accent);
   border-radius: 8px;
   background: #fff;
-  font-size: 16px;
+  font-size: var(--small);
   font-weight: 700;
 }
 
@@ -317,7 +316,7 @@
   padding: 0 2px;
   border: 2px solid var(--accent);
   background: none;
-  font-size: 15px;
+  font-size: var(--small);
   font-weight: 700;
 }
 
@@ -396,16 +395,11 @@
   .top {
     flex-wrap: wrap;
   }
-
-  .card h2 {
-    font-size: 34px;
-  }
 }
 
 /* Phone */
 @media (max-width: 720px) {
   .card {
-    font-size: 15px;
     line-height: 1.35;
   }
 
@@ -425,18 +419,12 @@
     margin-bottom: 4px;
   }
 
-  .card h2 {
-    font-size: 30px;
-  }
-
   .switch button {
     padding: 0 10px;
-    font-size: 14px;
   }
 
   .stack {
     margin-top: 5px;
-    font-size: 14px;
   }
 
   .card .links {
@@ -449,7 +437,6 @@
 
   .say {
     margin-top: 6px;
-    font-size: 14px;
   }
 
   .steps {
@@ -460,22 +447,12 @@
     grid-template-columns: 84px 1fr;
   }
 
-  .slots button {
-    font-size: 14px;
-  }
-
   .can {
     margin-top: 2px;
   }
 
   .can li {
     padding: 5px 0;
-  }
-}
-
-@media (max-width: 380px) {
-  .card h2 {
-    font-size: 27px;
   }
 }
 
