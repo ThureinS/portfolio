@@ -28,7 +28,7 @@ export const jobs: Job[] = [
       },
       {
         label: "Security",
-        text: "Carried out security testing on the platform and strengthened its access control, login and input handling.",
+        text: "Tested the security of the whole platform and strengthened it, from login to what each role can see and do.",
       },
       {
         label: "Code quality",
