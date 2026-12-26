@@ -56,8 +56,10 @@
   visibility: hidden;
 }
 
+/* Stretched, so no gap stays under the picture when the demo is taller */
 .picture {
   display: block;
+  align-self: stretch;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
