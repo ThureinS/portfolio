@@ -171,22 +171,6 @@ button {
   color: #fff;
 }
 
-/* The arrow says that the button opens a choice */
-.header .cv summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin: -4px 0 0 9px;
-  border: solid currentColor;
-  border-width: 0 2.5px 2.5px 0;
-  rotate: 45deg;
-}
-
-.header .cv[open] summary::after {
-  margin-top: 5px;
-  rotate: 225deg;
-}
-
 .header .cv summary:focus-visible {
   outline-color: var(--hd);
 }
@@ -247,9 +231,15 @@ button {
   .header .cv summary {
     padding: 0 10px;
   }
+}
 
-  .header .cv summary::after {
-    margin-left: 6px;
+@media (max-width: 350px) {
+  .header {
+    font-size: 15px;
+  }
+
+  .header .name {
+    font-size: 16px;
   }
 }
 
