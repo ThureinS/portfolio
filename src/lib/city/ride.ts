@@ -1,3 +1,4 @@
+import { FAR, SETTLE } from "@/lib/jump";
 import { blend, clamp, ease, mix } from "@/lib/math";
 import { prefersReducedMotion } from "@/lib/motion";
 import { getCity, STOP_X } from "./buildCity";
@@ -176,7 +177,10 @@ export function startRide(stage: HTMLElement) {
     layer.streetNight.style.opacity = nightLight;
     root.style.setProperty("--hd", isNight ? "#fff" : INK);
     root.style.setProperty("--dot", isNight ? "var(--night)" : "#fff");
-    if (y > run.offsetHeight - vh) root.dataset.header = "solid";
+    const isOver = y > run.offsetHeight - vh;
+    // Seen only when the page is pulled past its first or last line
+    root.style.backgroundColor = isOver ? INK : skyAt(p);
+    if (isOver) root.dataset.header = "solid";
     else if (isNight) root.dataset.header = "night";
     else delete root.dataset.header;
 
@@ -217,7 +221,7 @@ export function startRide(stage: HTMLElement) {
       rider.style.opacity = onBoard ? "1" : "0";
       rider.setAttribute(
         "transform",
-        `translate(0 ${(1 - ease(onBoard)) * 48})`,
+        `translate(0 ${(1 - ease(onBoard)) * 44})`,
       );
     });
     crate.setAttribute(
@@ -290,12 +294,22 @@ export function startRide(stage: HTMLElement) {
   const start = performance.now();
   let last = start;
   let y = scrollY;
+  addEventListener(
+    SETTLE,
+    () => {
+      y = scrollY;
+      draw(y, performance.now() - start, 0);
+    },
+    { signal },
+  );
   let frame = requestAnimationFrame(function step(now) {
     const dt = clamp((now - last) / 1000, 0, 0.1);
     last = now;
     const before = y;
     y =
-      still || Math.abs(scrollY - y) < 0.3
+      still ||
+      Math.abs(scrollY - y) < 0.3 ||
+      Math.abs(scrollY - y) > vh * FAR // Back button, Home key: no rush through the city
         ? scrollY
         : mix(y, scrollY, 1 - Math.exp(-dt * 8.4));
     const elapsed = now - start;
@@ -317,5 +331,6 @@ export function startRide(stage: HTMLElement) {
     delete root.dataset.header;
     root.style.removeProperty("--hd");
     root.style.removeProperty("--dot");
+    root.style.removeProperty("background-color");
   };
 }

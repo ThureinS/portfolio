@@ -40,7 +40,7 @@ export interface City {
 function addStreet(s: Sketch) {
   const [ycs, solidify, kalender, hire] = STOP_X;
 
-  addShop(s, 60, 170, 215, "#FF5A3C", "#FF5A3C", 2);
+  addShop(s, 60, 170, 236, "#FF5A3C", "#FF5A3C", 2);
   addShop(s, 245, 150, 190, "#FFD23D", "#2438D8", 1);
   s.day += tree(450);
   addShop(s, 520, 190, 235, "#2438D8", "#FF5A3C", 1);

@@ -1,27 +1,62 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { projects } from "@/data/projects";
 import { navLinks } from "@/data/siteConfig";
+import { watchJumps } from "@/lib/jump";
 
-/** The header links. The one the reader is at gets a line under it. */
+/** Every part of the page that has a link of its own, from top to bottom. */
+const PARTS = [...projects.map(({ id }) => id), "experience", "contact"];
+
+const FIRST_PROJECT = PARTS[0];
+const isProject = (id: string) => projects.some((project) => project.id === id);
+
+/** The part the reader is at. A part counts from the moment it passes the middle of the screen. */
+const findPart = () =>
+  PARTS.findLast((id) => {
+    const part = document.getElementById(id);
+    return part && part.getBoundingClientRect().top <= innerHeight / 2;
+  });
+
+/** The header links. The one the reader is at gets a line under it, and the address follows. */
 export default function NavLinks() {
   const [current, setCurrent] = useState<string>();
 
   useEffect(() => {
-    // A part counts from the moment it passes the middle of the screen
-    const find = () =>
-      setCurrent(
-        navLinks.findLast(({ href }) => {
-          const part = document.getElementById(href.slice(2));
-          return part && part.getBoundingClientRect().top <= innerHeight / 2;
-        })?.href,
+    let timer: ReturnType<typeof setTimeout>;
+
+    const mark = () => {
+      const part = findPart();
+      setCurrent(part && isProject(part) ? FIRST_PROJECT : part);
+    };
+
+    // The address changes when the scroll rests, without a new step for the Back button
+    const writeAddress = () => {
+      const part = findPart();
+      const hash = part ? `#${part}` : "";
+      if (hash === location.hash) return;
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search + hash,
       );
-    find();
-    addEventListener("scroll", find, { passive: true });
-    addEventListener("resize", find);
+    };
+
+    const onScroll = () => {
+      mark();
+      clearTimeout(timer);
+      timer = setTimeout(writeAddress, 200);
+    };
+
+    mark();
+    const stopJumps = watchJumps();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", mark);
     return () => {
-      removeEventListener("scroll", find);
-      removeEventListener("resize", find);
+      clearTimeout(timer);
+      stopJumps();
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", mark);
     };
   }, []);
 
@@ -30,7 +65,7 @@ export default function NavLinks() {
       key={href}
       href={href}
       className={wideOnly ? "wide-only" : undefined}
-      aria-current={href === current ? "true" : undefined}
+      aria-current={href === `/#${current}` ? "true" : undefined}
     >
       {label}
     </a>

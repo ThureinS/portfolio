@@ -185,7 +185,7 @@
 }
 
 .mail {
-  font-size: var(--title);
+  font-size: var(--large);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.018em;
@@ -223,7 +223,19 @@
 }
 
 .to-top:hover {
-  text-decoration: underline;
+  background: #2a2478;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .to-top,
+  .arrow {
+    transition: 0.2s ease-out;
+    transition-property: background-color, translate;
+  }
+
+  .to-top:hover .arrow {
+    translate: 0 -4px;
+  }
 }
 
 .to-top:focus-visible {

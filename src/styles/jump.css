@@ -1,0 +1,15 @@
+/* A long jump: the new picture fades in over the old one (lib/jump.ts) */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: fade-in 0.3s ease both;
+  mix-blend-mode: normal;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

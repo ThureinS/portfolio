@@ -1,7 +1,6 @@
-import BackToTop from "@/components/BackToTop";
 import CvMenu from "@/components/CvMenu";
 import ParkedBus from "@/components/ParkedBus";
-import { headings, openTo, siteConfig } from "@/data/siteConfig";
+import { backToTop, headings, openTo, siteConfig } from "@/data/siteConfig";
 
 export default function Contact() {
   const { email, socials } = siteConfig;
@@ -24,7 +23,12 @@ export default function Contact() {
         </div>
       </section>
       <ParkedBus />
-      <BackToTop />
+      <a className="to-top" href="#top">
+        {backToTop}{" "}
+        <span className="arrow" aria-hidden="true">
+          ↑
+        </span>
+      </a>
     </div>
   );
 }

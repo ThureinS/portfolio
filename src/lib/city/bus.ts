@@ -2,6 +2,7 @@ import { circle, INK, LIT, path, person, rect } from "./shapes";
 
 const PAINT = "#E8321F";
 const ROOF = "#fff";
+const WALL = "#8E7BEA";
 
 const wheel = (x: number) =>
   `<g class="wheel" transform="translate(${x} -17)"><circle r="19" fill="${INK}"/><circle r="8" fill="#fff"/><rect x="-2" y="-15" width="4" height="30" fill="#fff"/></g>`;
@@ -47,18 +48,20 @@ const candidate = rider(
 
 /** A baht bus from Pattaya. The driver is always there; the riders get on. */
 export const BUS =
-  "<g>" +
+  `<g class="bus">` +
+  // The back wall, so that the riders stand out from the street
+  rect(3, 60, 131, 56, WALL) +
   student +
   learner +
   guest +
   candidate +
   rect(0, 20, 200, 44, PAINT, 'rx="6"') +
-  rect(0, 60, 128, 8, "#fff") +
-  rect(0, 64, 5, 48, PAINT) +
-  rect(60, 64, 5, 48, PAINT) +
-  rect(122, 64, 5, 48, PAINT) +
-  rect(-8, 106, 146, 18, INK, 'rx="5"') +
-  rect(-8, 111, 146, 13, ROOF, 'rx="5"') +
+  rect(0, 60, 128, 8, INK) +
+  rect(0, 64, 5, 52, PAINT) +
+  rect(60, 64, 5, 52, PAINT) +
+  rect(122, 64, 5, 52, PAINT) +
+  rect(-8, 110, 146, 18, INK, 'rx="5"') +
+  rect(-8, 115, 146, 13, ROOF, 'rx="5"') +
   path("M132 -62v-44h34q8 0 12 8l16 36z", PAINT) +
   path("M144 -64v-32h20q5 0 8 6l11 26z", "#CFEBFF") +
   person(158, 64, 0.55, "#2438D8", "#C98A5E") +

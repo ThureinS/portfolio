@@ -77,7 +77,7 @@
 
 h1 {
   margin-left: -0.04em;
-  font-size: clamp(72px, 15.4vw, 290px);
+  font-size: clamp(72px, min(15.4vw, 26svh), 290px);
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.045em;
@@ -195,17 +195,17 @@ h1 {
   height: 1px;
 }
 
-@media (max-height: 700px) and (min-width: 721px) {
+@media (max-height: 800px) and (min-width: 721px) {
   h1 {
     font-size: min(15.4vw, 26svh);
   }
 
   #hello {
-    padding-top: 72px;
+    padding-top: clamp(72px, 11svh, 88px);
   }
 
   .hero-links {
-    margin-top: 4px;
+    margin-top: clamp(4px, (100svh - 660px) / 6, 14px);
   }
 }
 

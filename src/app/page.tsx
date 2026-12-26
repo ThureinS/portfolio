@@ -9,6 +9,7 @@ import { STOPS } from "@/lib/city/stops";
 import "@/styles/ride.css";
 import "@/styles/cards.css";
 import "@/styles/after.css";
+import "@/styles/jump.css";
 
 export default function Home() {
   return (
