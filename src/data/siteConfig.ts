@@ -6,7 +6,7 @@ export const siteConfig = {
   email: "thureinjarvis@gmail.com",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://portfolio-eta-seven-mh55dka0n5.vercel.app",
+    "https://thureinsoe.vercel.app",
   socials: {
     github: "https://github.com/ThureinS",
     linkedin: "https://linkedin.com/in/thurein-soe-16b36224a",
