@@ -19,10 +19,10 @@ export const navLinks = [
   { label: "Contact", href: "/#contact", wideOnly: false },
 ] as const;
 
-/** The way past the ride, in the first screen. */
-export const skipLink = {
-  label: "Skip to my experience",
-  href: "#experience",
+/** First screen: the start of the ride, and the way past it. */
+export const heroLinks = {
+  projects: { label: "See my projects", href: "#ycs" },
+  experience: { label: "Skip to my experience", href: "#experience" },
 } as const;
 
 /** The same CV with and without a photo. */

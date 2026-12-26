@@ -92,13 +92,32 @@ h1 {
   line-height: 1.35;
 }
 
-#hello a {
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hero-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 6px;
-  font-size: 18px;
-  font-weight: 700;
+}
+
+.hero-links .main {
+  padding: 0 22px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero-links .main:focus-visible {
+  outline-color: var(--ink);
 }
 
 /* The four stops, drawn as a bus line on the road */
@@ -181,6 +200,10 @@ h1 {
   #hello {
     padding-top: 72px;
   }
+
+  .hero-links {
+    margin-top: 4px;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -231,6 +254,10 @@ h1 {
   #hello p {
     margin-top: 12px;
     font-size: 16px;
+  }
+
+  .hero-links {
+    margin-top: 2px;
   }
 }
 
