@@ -1,3 +1,4 @@
+import BackToTop from "@/components/BackToTop";
 import CvMenu from "@/components/CvMenu";
 import ParkedBus from "@/components/ParkedBus";
 import { headings, siteConfig } from "@/data/siteConfig";
@@ -22,6 +23,7 @@ export default function Contact() {
         </div>
       </section>
       <ParkedBus />
+      <BackToTop />
     </div>
   );
 }

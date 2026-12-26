@@ -40,6 +40,8 @@ export const headings = {
   contact: "Write to me",
 } as const;
 
+export const backToTop = "Back to top";
+
 export const notFoundText = {
   title: "Page not found",
   text: "Sorry, the page you are looking for doesn't exist or has been moved.",

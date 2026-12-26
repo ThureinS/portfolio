@@ -138,6 +138,29 @@
   overflow: visible;
 }
 
+.to-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  background: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.to-top:hover {
+  text-decoration: underline;
+}
+
+.to-top:focus-visible {
+  outline-offset: -6px;
+}
+
 @media (max-width: 700px) {
   .jobs {
     grid-template-columns: 1fr;

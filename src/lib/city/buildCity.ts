@@ -164,7 +164,7 @@ function drawParkedBus(s: Sketch) {
     circle(624, 172, 21, "#fff") +
     label(624, 163, 30, citySigns.lastStop, INK) +
     person(658, 0, 1.25, "#1FC98F", "#C98A5E");
-  return `<g transform="translate(0 470)">${art}<g transform="translate(690 22) scale(1.15)">${BUS}</g></g>`;
+  return `<g transform="translate(0 470)">${art}<g id="parked-bus"><g transform="translate(690 22) scale(1.15)">${BUS}</g></g></g>`;
 }
 
 const road = (top: string, fill: string) => {
