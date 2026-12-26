@@ -146,7 +146,7 @@ export function addLibrary(s: Sketch, centre: number) {
 /** Kalender: a clock tower that shows the time in Pattaya, with one booked day. */
 export function addClockTower(s: Sketch, x: number) {
   s.day +=
-    rect(x - 170, 0, 340, 130, "#FF8FB8") +
+    rect(x - 170, 0, 340, 130, "#FFD23D") +
     rect(x - 178, 130, 356, 12, INK) +
     rect(x - 78, 142, 156, 170, "#E8321F") +
     rect(x - 92, 312, 184, 150, "#fff") +

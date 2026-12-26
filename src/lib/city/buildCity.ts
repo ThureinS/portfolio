@@ -43,8 +43,8 @@ function addStreet(s: Sketch) {
   addShop(s, 60, 170, 215, "#FF5A3C", "#FF5A3C", 2);
   addShop(s, 245, 150, 190, "#FFD23D", "#2438D8", 1);
   s.day += tree(450);
-  addShop(s, 520, 190, 235, "#2438D8", "#FF8FB8", 1);
-  addShop(s, 720, 150, 200, "#FF8FB8", "#2438D8", 1);
+  addShop(s, 520, 190, 235, "#2438D8", "#FF5A3C", 1);
+  addShop(s, 720, 150, 200, "#FFD23D", "#2438D8", 1);
   s.day += tree(925, 1.15) + palm(1010, 190);
   addShop(s, 1080, 180, 262, "#12A67A", "#FFD23D", 2);
   addShop(s, 1270, 170, 200, "#FF5A3C", "#14104A", 1);
@@ -59,7 +59,7 @@ function addStreet(s: Sketch) {
   addLibrary(s, solidify);
   addShop(s, 3370, 170, 262, "#2438D8", "#FFD23D", 2);
   s.day += tree(3590) + palm(3680, 230);
-  addShop(s, 3730, 150, 190, "#FF8FB8", "#E8321F", 1);
+  addShop(s, 3730, 150, 190, "#FFD23D", "#E8321F", 1);
 
   addClockTower(s, kalender);
   addShop(s, 4400, 160, 240, "#12A67A", "#FF5A3C", 1);
@@ -70,7 +70,7 @@ function addStreet(s: Sketch) {
 
 /** The flat row of buildings far away, by day and by night. */
 function drawSkyline(s: Sketch) {
-  const dayColours = ["#FFA988", "#FFBB9E", "#FF9A7E", "#F9B6CE"];
+  const dayColours = ["#FFA988", "#FFBB9E", "#FF9A7E", "#C9BBF5"];
   const nightColours = ["#A99BFF", "#9687F2", "#BBABFF"];
   let x = -200;
   let day = "";

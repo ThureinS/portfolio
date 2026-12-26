@@ -11,7 +11,8 @@ const subscribe = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
-/** The end of the line: the bus is parked at night. Narrow screens show the middle of the street. */
+/** The end of the line: the bus is parked at night. Narrow screens show the middle of the street.
+    The view starts above the drawing, so that only a thin strip of the street is seen. */
 export default function ParkedBus() {
   const narrow = useSyncExternalStore(
     subscribe,
@@ -21,7 +22,7 @@ export default function ParkedBus() {
   return (
     <svg
       className="parked-bus"
-      viewBox={narrow ? "500 0 540 560" : "0 0 1600 560"}
+      viewBox={narrow ? "500 -56 540 560" : "0 -56 1600 560"}
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: getCity().parked }}
