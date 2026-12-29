@@ -37,10 +37,10 @@ export const projects: Project[] = [
     live: "https://youngcityshapers.com",
     page: "/projects/ycs",
     picture: {
-      src: "/images/ycs.jpg",
+      src: "/images/ycs-home.jpg",
       alt: "Home page of Young City Shapers",
-      width: 1000,
-      height: 625,
+      width: 1440,
+      height: 900,
     },
   },
   {

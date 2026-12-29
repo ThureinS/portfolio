@@ -11,7 +11,7 @@ export const ycsPage = {
     "The web platform of a youth programme by Doh Eain, where students take courses and meet with mentors. I joined as a front-end developer and now look after the whole platform, from the features to the servers.",
   video: {
     src: "/videos/ycs.mp4",
-    poster: "/images/ycs.jpg",
+    poster: "/images/ycs-home.jpg",
     label: "The public pages of Young City Shapers, without sound",
   },
   stories: [
