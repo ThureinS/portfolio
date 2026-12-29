@@ -10,6 +10,8 @@ export interface Project {
   did?: string;
   stack: string;
   live: string;
+  /** The page that tells what I did, if there is one. */
+  page?: string;
   code?: string;
   picture?: { src: string; alt: string; width: number; height: number };
 }
@@ -19,6 +21,7 @@ export const cardText = {
   picture: "Picture",
   demo: "How it works",
   open: "Open",
+  page: "What I did",
   code: "Read the code",
 } as const;
 
@@ -32,6 +35,7 @@ export const projects: Project[] = [
     did: "I designed and built the mentorship system, from matching and session booking to progress reports.",
     stack: "Laravel, Vue, TypeScript, MySQL, Redis, Docker",
     live: "https://youngcityshapers.com",
+    page: "/projects/ycs",
     picture: {
       src: "/images/ycs.jpg",
       alt: "Home page of Young City Shapers",

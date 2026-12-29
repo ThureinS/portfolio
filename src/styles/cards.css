@@ -130,6 +130,23 @@
   font-weight: 700;
 }
 
+/* The way to the page of the project comes before the links that leave the site */
+.card .links .page {
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.card .links:has(.page) {
+  margin: 10px 0 6px;
+}
+
+.card .links .page:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* Demos */
 .demo {
   align-self: center;

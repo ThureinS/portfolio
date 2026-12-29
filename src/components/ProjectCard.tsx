@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import HireDemo from "@/components/demos/HireDemo";
 import KalenderDemo from "@/components/demos/KalenderDemo";
@@ -15,7 +16,7 @@ const demos: Partial<Record<ProjectId, React.ComponentType>> = {
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const { id, name, what, did, stack, live, code, picture } = project;
+  const { id, name, what, did, stack, live, page, code, picture } = project;
   const Demo = demos[id];
   const [show, setShow] = useState<"picture" | "demo">(
     picture ? "picture" : "demo",
@@ -71,6 +72,11 @@ export default function ProjectCard({ project }: { project: Project }) {
         {did && <p className="did">{did}</p>}
         <p className="stack">{stack}</p>
         <p className="links">
+          {page && (
+            <Link className="page" href={page}>
+              {cardText.page}
+            </Link>
+          )}
           <a href={live} target="_blank" rel="noopener">
             {cardText.open} {name}
           </a>
